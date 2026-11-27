@@ -117,9 +117,9 @@ export default function AppAppBar() {
             </Box>
 
             {/* Nav Links */}
-            <Box sx={{ 
-              display: { xs: 'none', md: 'flex' }, 
-              gap: 1.5, 
+            <Box sx={{
+              display: { xs: 'none', lg: 'flex' },
+              gap: 1,
               alignItems: 'center',
               flexShrink: 0
             }}>
@@ -129,7 +129,7 @@ export default function AppAppBar() {
                   variant="text"
                   sx={{
                     color: 'text.primary',
-                    px: 1.5,
+                    px: 1.25,
                     whiteSpace: 'nowrap',
                     minWidth: 'auto',
                   }}
@@ -148,9 +148,9 @@ export default function AppAppBar() {
             </Box>
 
             {/* Theme Toggle & CTA */}
-            <Box sx={{ 
-              display: { xs: 'none', md: 'flex' }, 
-              gap: 1, 
+            <Box sx={{
+              display: { xs: 'none', lg: 'flex' },
+              gap: 1,
               alignItems: 'center',
               flexShrink: 0
             }}>
@@ -168,7 +168,7 @@ export default function AppAppBar() {
           </Box>
 
           {/* Mobile Menu */}
-          <Box sx={{ display: { xs: 'flex', md: 'none' }, gap: 1 }}>
+          <Box sx={{ display: { xs: 'flex', lg: 'none' }, gap: 1 }}>
             <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
               <MenuIcon />
             </IconButton>

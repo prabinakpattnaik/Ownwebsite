@@ -15,28 +15,27 @@ import { FormatQuote } from '@mui/icons-material';
 
 const testimonials = [
   {
-    name: 'Sarah Johnson',
-    role: 'CTO, TechCorp',
-    avatar: 'SJ',
+    name: 'Jeff Collins',
+    link: 'https://www.linkedin.com/in/jmcollins/',
+    role: 'CTO, Wanware',
+    avatar: 'JC',
     rating: 5,
     text: 'Netrivium transformed our network infrastructure. Their expertise in 5G and SD-WAN implementation exceeded our expectations.',
-    company: 'Fortune 500 Technology Company',
+    company: 'Results Oriented Technology Leader',
   },
   {
-    name: 'Michael Chen',
-    role: 'VP Engineering, DataFlow',
-    avatar: 'MC',
+    name: 'Deepak S',
+    role: 'CTO, VNBPL',
+    avatar: 'DS',
     rating: 5,
     text: 'The AI-powered analytics and observability solutions have given us unprecedented visibility into our systems. Highly recommended!',
-    company: 'Leading SaaS Platform',
   },
   {
-    name: 'Emily Rodriguez',
-    role: 'Head of IT, GlobalNet',
-    avatar: 'ER',
+    name: 'Kanhu Sahu',
+    role: 'CTO, qneus',
+    avatar: 'KS',
     rating: 5,
-    text: 'Outstanding support and innovative solutions. Netrivium helped us scale our connectivity infrastructure seamlessly across 15 countries.',
-    company: 'International Enterprise',
+    text: 'Outstanding support and innovative solutions. Netrivium helped us scale our connectivity infrastructure seamlessly.',
   },
 ];
 
@@ -145,19 +144,36 @@ const Testimonials = () => {
                       {testimonial.avatar}
                     </Avatar>
                     <Box>
-                      <Typography variant="subtitle1" fontWeight={600}>
+                      <Typography
+                        variant="subtitle1"
+                        fontWeight={600}
+                        {...(testimonial.link && {
+                          component: 'a',
+                          href: testimonial.link,
+                          target: '_blank',
+                          rel: 'noopener noreferrer',
+                          sx: {
+                            color: 'inherit',
+                            textDecoration: 'none',
+                            '&:hover': { textDecoration: 'underline' },
+                          },
+                        })}
+                      >
                         {testimonial.name}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
                         {testimonial.role}
                       </Typography>
-                      <Typography
-                        variant="caption"
-                        color="text.secondary"
-                        sx={{ fontStyle: 'italic' }}
-                      >
-                        {testimonial.company}
-                      </Typography>
+                      {testimonial.company && (
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          component="div"
+                          sx={{ fontStyle: 'italic' }}
+                        >
+                          {testimonial.company}
+                        </Typography>
+                      )}
                     </Box>
                   </Stack>
                 </CardContent>
